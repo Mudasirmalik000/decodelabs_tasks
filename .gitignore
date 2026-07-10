@@ -1,1 +1,5 @@
 ./agent
+.agent/
+__pycache__/
+*.pyc
+*.pyo
