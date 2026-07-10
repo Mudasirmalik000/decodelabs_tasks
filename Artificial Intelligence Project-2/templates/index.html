@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecodeLabs | Project 2</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: '#2563EB',
+                        brandLight: '#F8FAFC',
+                        brandDark: '#1E293B'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brandLight text-brandDark min-h-screen flex items-center justify-center p-8 antialiased relative overflow-hidden">
+
+    <!-- Top Right Guide Icon -->
+    <button id="guideBtn" class="absolute top-6 right-6 p-2 rounded-full hover:bg-slate-200 transition-colors z-20" aria-label="Open Guide">
+        <svg class="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </button>
+    
+    <!-- Watermark -->
+    <div class="absolute bottom-4 right-6 text-xs text-slate-400 opacity-40 font-bold tracking-widest pointer-events-none select-none z-0 uppercase">
+        Mudasir Yaseen
+    </div>
+
+    <!-- Guide Modal (Left Side) -->
+    <div id="guideModal" class="absolute inset-y-4 left-4 w-80 bg-white shadow-2xl transform -translate-x-[120%] transition-transform duration-300 ease-in-out z-30 flex flex-col rounded-3xl border border-slate-100">
+        <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+            <h2 class="text-lg font-black text-brandDark uppercase tracking-widest">Guide</h2>
+            <button id="closeGuideBtn" class="p-1 rounded-full hover:bg-slate-100 text-slate-500 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div class="p-6 overflow-y-auto text-sm text-slate-500 space-y-4 font-medium">
+            <p>Welcome to the <strong>Data Classification AI</strong>.</p>
+            <p><strong>How to use:</strong></p>
+            <ul class="list-disc pl-4 space-y-2">
+                <li>Input the Sepal and Petal dimensions of an Iris flower in the form.</li>
+                <li>Click <strong>Run Classification</strong> to submit the data.</li>
+                <li>Our trained K-Nearest Neighbors model will instantly predict the exact Iris species.</li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="w-full max-w-6xl flex flex-col md:flex-row gap-16 items-center">
+        
+        <!-- Left Side: Oversized Typography & Value Prop -->
+        <div class="flex-1 space-y-8">
+            <div class="inline-block border-2 border-brandDark px-4 py-1 text-sm font-bold uppercase tracking-widest">
+                Project 2 | Data Classification
+            </div>
+            <h1 class="text-7xl md:text-8xl font-black leading-[0.9] tracking-tighter">
+                PREDICT<br>
+                <span class="text-brandBlue">NATURE.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-500 font-medium max-w-lg leading-relaxed">
+                Enter the botanical dimensions below. Our K-Nearest Neighbors algorithm will classify the exact Iris species instantly.
+            </p>
+        </div>
+
+        <!-- Right Side: Minimal Form -->
+        <div class="w-full max-w-md bg-white p-10 shadow-2xl border border-slate-100">
+            <form id="predictionForm" class="space-y-8">
+                
+                <div class="space-y-6">
+                    <!-- Sepal -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="relative">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Sepal Length</label>
+                            <input type="number" step="0.1" id="sl" class="w-full border-b-2 border-slate-200 py-2 text-xl font-semibold outline-none focus:border-brandBlue transition-colors" placeholder="5.1" required>
+                        </div>
+                        <div class="relative">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Sepal Width</label>
+                            <input type="number" step="0.1" id="sw" class="w-full border-b-2 border-slate-200 py-2 text-xl font-semibold outline-none focus:border-brandBlue transition-colors" placeholder="3.5" required>
+                        </div>
+                    </div>
+
+                    <!-- Petal -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="relative">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Petal Length</label>
+                            <input type="number" step="0.1" id="pl" class="w-full border-b-2 border-slate-200 py-2 text-xl font-semibold outline-none focus:border-brandBlue transition-colors" placeholder="1.4" required>
+                        </div>
+                        <div class="relative">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Petal Width</label>
+                            <input type="number" step="0.1" id="pw" class="w-full border-b-2 border-slate-200 py-2 text-xl font-semibold outline-none focus:border-brandBlue transition-colors" placeholder="0.2" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-brandDark text-white font-bold uppercase tracking-widest py-5 hover:bg-brandBlue transition-colors duration-300">
+                    Run Classification
+                </button>
+
+                <!-- Result Area -->
+                <div id="resultArea" class="hidden mt-8 text-center animate-fade-in">
+                    <p class="text-sm font-bold uppercase text-slate-400 tracking-wider">Classification Result</p>
+                    <h2 id="resultText" class="text-4xl font-black text-brandBlue mt-2">Setosa</h2>
+                </div>
+            </form>
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

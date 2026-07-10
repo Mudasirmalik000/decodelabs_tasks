@@ -1,0 +1,284 @@
+:root {
+    /* Deep spatial midnight background */
+    --bg-gradient: linear-gradient(135deg, #020617, #0f172a, #1e1b4b);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-primary: #3b82f6;
+    --accent-secondary: #8b5cf6;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+header {
+    text-align: center;
+}
+.badge {
+    display: inline-block;
+    padding: 0.35rem 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--accent-secondary);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+h1 span {
+    background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.input-group {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+/* =========================================
+   Choices.js Glassmorphism Overrides 
+   ========================================= */
+.choices {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* The main input box */
+.choices__inner {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
+    padding: 10px 16px !important;
+    min-height: 56px;
+    max-height: 140px;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+}
+.choices.is-focused .choices__inner {
+    border-color: var(--accent-secondary) !important;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3) !important;
+}
+
+/* Text inside the input */
+.choices__input {
+    background: transparent !important;
+    color: var(--text-main) !important;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* The dropdown container */
+.choices__list--dropdown {
+    background: rgba(15, 23, 42, 0.8) !important; /* Deep dark translucent */
+    backdrop-filter: blur(30px) !important;
+    -webkit-backdrop-filter: blur(30px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8) !important;
+    margin-top: 12px;
+    padding: 8px !important; /* Spacing inside the dropdown edges */
+    overflow: hidden;
+    z-index: 100;
+}
+
+/* Individual items in the dropdown */
+.choices__list--dropdown .choices__item {
+    padding: 14px 20px !important; /* Huge fix for congestion! */
+    font-size: 1.05rem;
+    color: var(--text-muted) !important; /* Grey text normally */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03); /* Subtle divider */
+    transition: all 0.2s ease;
+    border-radius: 8px; /* Rounded items */
+    margin-bottom: 4px;
+}
+.choices__list--dropdown .choices__item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+/* Highlighted/Hovered item in dropdown */
+.choices__list--dropdown .choices__item--selectable.is-highlighted {
+    background-color: rgba(255, 255, 255, 0.1) !important; /* Soft white glass highlight */
+    color: var(--text-main) !important; /* White text on hover */
+}
+
+/* Selected pills inside the main input */
+.choices__inner .choices__list--multiple .choices__item {
+    background: var(--accent-primary) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: white !important;
+    padding: 4px 8px !important;
+    margin: 4px 4px 0 0 !important;
+}
+
+/* ========================================= */
+
+#analyzeBtn {
+    height: 56px;
+    padding: 0 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    font-family: inherit;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
+}
+#analyzeBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(139, 92, 246, 0.6);
+}
+#analyzeBtn:disabled {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.error-msg {
+    color: #ef4444;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    height: 1.2rem;
+}
+
+/* Results */
+.results-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.hidden { display: none; }
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-left: 6px solid var(--accent-secondary);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: slideUp 0.5s forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+.card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px) !important;
+    box-shadow: var(--glass-shadow);
+}
+
+@keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+.card-info p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.card-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+.score-circle {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+.score-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}

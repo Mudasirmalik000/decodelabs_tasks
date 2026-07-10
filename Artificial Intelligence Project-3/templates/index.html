@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tech Stack Recommender</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Choices.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass-background"></div>
+
+    <!-- Top Right Guide Icon -->
+    <button id="guideBtn" style="position:fixed;top:1.25rem;right:1.25rem;z-index:100;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s;" aria-label="Open Guide">
+        <svg style="width:20px;height:20px;color:white;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+    </button>
+
+    <!-- Watermark -->
+    <div style="position:fixed;bottom:1rem;right:1.25rem;font-size:0.7rem;font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.3);pointer-events:none;user-select:none;z-index:0;">
+        Mudasir Yaseen
+    </div>
+
+    <!-- Guide Modal (Left Side, Glassmorphism) -->
+    <div id="guideModal" style="position:fixed;top:1rem;bottom:1rem;left:1rem;width:300px;background:rgba(255,255,255,0.12);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.2);border-radius:24px;z-index:200;display:flex;flex-direction:column;transform:translateX(-120%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);box-shadow:0 25px 50px rgba(0,0,0,0.4);">
+        <div style="padding:1.5rem;border-bottom:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:space-between;">
+            <h2 style="margin:0;font-size:1rem;font-weight:700;color:white;letter-spacing:0.05em;">Project 3 Guide</h2>
+            <button id="closeGuideBtn" style="background:rgba(255,255,255,0.1);border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.7);transition:background 0.2s;">
+                <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div style="padding:1.5rem;overflow-y:auto;font-size:0.85rem;color:rgba(255,255,255,0.75);line-height:1.7;">
+            <p>Welcome to the <strong style="color:white;">Digital Matchmaker</strong> — your AI-powered career path engine.</p>
+            <br/>
+            <p><strong style="color:white;">How to use:</strong></p>
+            <ul style="padding-left:1rem;margin-top:0.5rem;space-y:0.5rem;">
+                <li style="margin-bottom:0.5rem;">Click the input box to open the skill dropdown.</li>
+                <li style="margin-bottom:0.5rem;">Search & select your technical skills from the catalog.</li>
+                <li style="margin-bottom:0.5rem;">Click <strong style="color:white;">Analyze</strong> to run the AI engine.</li>
+                <li style="margin-bottom:0.5rem;">Review your top recommended career paths ranked by cosine similarity score.</li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container">
+        <header>
+            <div class="badge">DecodeLabs | Project 3</div>
+            <h1>Digital <span>Matchmaker</span></h1>
+            <p>Select your technical skills from the catalog, and our AI will calculate your perfect career path.</p>
+        </header>
+
+        <section class="input-section glass-panel">
+            <div class="input-group">
+                <select id="skillsSelect" multiple placeholder="Search and select skills...">
+                    {% for skill in available_skills %}
+                        <option value="{{ skill }}">{{ skill }}</option>
+                    {% endfor %}
+                </select>
+                <button id="analyzeBtn">Analyze</button>
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+        </section>
+
+        <section class="results-section" id="resultsSection">
+            <h2 id="resultsHeader" class="hidden">Top Recommended Paths</h2>
+            <div class="cards-container" id="cardsContainer">
+                <!-- Cards will be injected here via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Choices.js JS -->
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
