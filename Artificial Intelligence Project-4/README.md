@@ -34,24 +34,21 @@ Both paths gracefully fall back to validated demo simulations when dependencies 
 1. Navigate to the project folder.
 2. **Install Dependencies:**
    ```bash
-   pip install flask "opencv-python<=4.10.0.84" numpy pytesseract
+   pip install flask numpy pytesseract
+   # Important: OpenCV 4.10 is required for Caffe model support. 
+   # OpenCV 5.x dropped support for `readNetFromCaffe`.
+   pip install "opencv-python==4.10.0.84"
    ```
-   *(Note: OpenCV 5.0+ drops support for Caffe models, so version <=4.10 is required).*
-
 3. **(Optional) For live OCR:** Install the Tesseract binary:
-   - **Windows:** Download from [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki), install it, and update the path in `app.py` if different from the default.
-   - **macOS:** `brew install tesseract`
-   - **Linux:** `sudo apt install tesseract-ocr`
+   - **Windows:** Download from [UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki) and install. By default, the application looks for Tesseract at `C:\Users\DELL LAPTOP\AppData\Local\Programs\Tesseract-OCR\tesseract.exe`. Update `app.py` if your installation path differs.
+   - **macOS:** `brew install tesseract` (Update `pytesseract.pytesseract.tesseract_cmd` in `app.py`)
+   - **Linux:** `sudo apt install tesseract-ocr` (Update `pytesseract.pytesseract.tesseract_cmd` in `app.py`)
 
-4. **(Optional) For live Object Detection:** Download model weights and place in the project folder:
-   - [MobileNetSSD_deploy.prototxt](https://raw.githubusercontent.com/nikmart/pi-object-detection/master/MobileNetSSD_deploy.prototxt.txt) (Save as `.prototxt`)
-   - [MobileNetSSD_deploy.caffemodel](https://github.com/nikmart/pi-object-detection/raw/master/MobileNetSSD_deploy.caffemodel)
-
-5. **Run the Server:**
+4. **Run the Server:**
    ```bash
    python app.py
    ```
-6. **Access the App:** Open your browser at `http://127.0.0.1:5003`
+5. **Access the App:** Open your browser at `http://127.0.0.1:5003`
 
 ---
 *Created as part of the DecodeLabs Internship Program.*
